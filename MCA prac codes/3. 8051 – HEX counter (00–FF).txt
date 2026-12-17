@@ -1,0 +1,16 @@
+#include <reg51.h>
+void delay()
+{
+int i;
+for(i=0; i<30000; i++);
+}
+void main()
+{
+int i;
+while(1)
+for(i=0; i<256; i++)
+{
+P2=i;
+delay();
+}
+}

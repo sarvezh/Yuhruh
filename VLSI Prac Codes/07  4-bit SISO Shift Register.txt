@@ -1,0 +1,24 @@
+module siso(clk,si,so);
+input clk,si;
+output so;
+reg [3:0] q=0;
+always @(posedge clk)
+q<={q[2:0],si};
+assign so=q[3];
+endmodule
+
+
+module siso_tb;
+reg clk=0,si;
+wire so;
+siso uut(clk,si,so);
+always #5 clk=~clk;
+initial begin
+si=1; #10;
+si=0; #10;
+si=1; #10;
+si=1; #10;
+si=0; #40;
+$finish;
+end
+endmodule

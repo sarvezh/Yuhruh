@@ -1,0 +1,14 @@
+#include <LPC214x.h>
+volatile unsigned int value;
+int main()
+{
+PINSEL1=(PINSEL1 & 0xFCFFFFFF) | 0x01000000;
+AD0CR=0x00200402;
+while(1)
+{
+AD0CR=AD0CR | 0x01000000;
+while((AD0DR1 & 0x80000000)==0);
+value=(AD0DR1/64)%1024;
+AD0CR=AD0CR & 0xFEFFFFFF;
+}
+}

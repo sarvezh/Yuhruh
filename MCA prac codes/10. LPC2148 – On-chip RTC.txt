@@ -1,0 +1,14 @@
+#include <LPC214x.h>
+volatile unsigned int h,m,s,date,month,year; // RTC hardware maintains the time; no software delay needed
+int main()
+{
+CCR=0x02;
+YEAR=2026; MONTH=12; DOM=17;
+HOUR=10; MIN=30; SEC=0;
+CCR=0x11;
+while(1)
+{
+h=HOUR; m=MIN; s=SEC;
+date=DOM; month=MONTH; year=YEAR;
+}
+}

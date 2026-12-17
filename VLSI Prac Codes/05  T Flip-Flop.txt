@@ -1,0 +1,25 @@
+module tff(t,clk,q);
+input t,clk;
+output reg q=0;
+always @(posedge clk) begin
+if(t)
+q<=~q;
+else
+q<=q;
+end
+endmodule
+
+
+
+module tff_tb;
+reg t,clk=0;
+wire q;
+tff uut(t,clk,q);
+always #5 clk=~clk;
+initial begin
+t=0; #10;
+t=1; #40;
+t=0; #10;
+$finish;
+end
+endmodule

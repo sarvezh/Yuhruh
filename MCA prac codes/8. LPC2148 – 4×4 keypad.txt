@@ -1,0 +1,11 @@
+
+#include <LPC214x.h>
+void kbdInit(void);
+unsigned char GetKey(void);
+volatile unsigned char key;
+int main()
+{
+kbdInit();   // doesn't display on LCD
+while(1)
+key=GetKey();
+}

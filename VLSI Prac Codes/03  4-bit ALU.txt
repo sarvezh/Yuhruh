@@ -1,0 +1,33 @@
+module alu(a,b,s,y);
+input [3:0] a,b;
+input [2:0] s;
+output reg [3:0] y;
+always @(*) begin
+case(s) // or use 1 2 3 4 5 for cases
+3'b000: y=a+b;
+3'b001: y=a-b;
+3'b010: y=a&b;
+3'b011: y=a|b;
+3'b100: y=a^b;
+3'b101: y=~(a^b);
+default: y=0;
+endcase
+end
+endmodule
+
+
+
+module alu_tb;
+reg [3:0] a,b;
+reg [2:0] s;
+wire [3:0] y;
+integer i;
+alu uut(a,b,s,y);
+initial begin
+a=5; b=3;
+for(i=0;i<6;i=i+1) begin
+s=i; #10;
+end
+$finish;
+end
+endmodule

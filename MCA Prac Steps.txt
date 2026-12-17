@@ -1,0 +1,47 @@
+1. Keil uVision 5 – Program Creation and Execution
+A. Creating a New Project
+1. Open Keil uVision 5.
+2. Go to Project → New uVision Project.
+3. Enter the project name.
+4. Create/select a folder to save the project.
+5. Click Save.
+6. Select the device: Search for AT89C51RD2 and select it (as specified in the newer notes).
+7. Select Yes/No when asked to copy startup code (verify with your lab instructor; the two notebooks contradict each other).
+B. Creating and Adding the C File
+8. Go to File → New.
+9. Write the C program.
+10. Save the file with the .c extension.
+11. In the Project window, right-click Source Group 1.
+12. Select Add Existing Files to Group 'Source Group 1'.
+13. Select your .c file and click Add.
+14. Close the window.
+C. Configuring Target Settings
+15. Right-click Target 1.
+16. Select Options for Target 1.
+17. Go to the Target tab.
+18. Set the crystal frequency to 12 MHz or 11.0592 MHz, depending on your lab kit.
+19. Go to the Output tab.
+20. Check Create HEX File.
+21. Click OK.
+D. Compilation
+22. Go to Project → Translate.
+23. Select Build.
+24. Select Rebuild.
+E. Debugging and Running the Program
+25. Go to Debug → Start/Stop Debug Session.
+26. Go to Peripherals → I/O Port → P2.
+27. Check the required P2 port pins.
+28. Go to Debug → Run.
+29. Observe the output.
+30. Go to Debug → Start/Stop Debug Session to exit debugging.
+
+2. Open SST – Downloading HEX File
+1. Open SST.
+2. Check the Download option.
+3. Select Options.
+4. Select the COM Port to which the kit is connected.
+5. Select the Chip Type: SST89E/V516RD2.
+6. Set the Baud Rate to 9600.
+7. Click OK.
+8. Click Download.
+9. Add the HEX file.

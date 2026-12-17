@@ -1,0 +1,26 @@
+06 / 3-bit Asynchronous Counter
+
+module mod5(input clk, output reg [2:0] q);
+
+always @(negedge clk)
+begin
+    q[0] <= ~q[0];
+end
+
+always @(negedge q[0])
+begin
+    q[1] <= ~q[1];
+end
+
+always @(negedge q[1])
+begin
+    q[2] <= ~q[2];
+end
+
+always @(posedge q[2])
+begin
+    if(q[0])
+        q <= 3'b000;
+end
+
+endmodule

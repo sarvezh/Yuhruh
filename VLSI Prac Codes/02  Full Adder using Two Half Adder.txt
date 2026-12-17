@@ -1,0 +1,30 @@
+module ha(a,b,s,c);
+input a,b;
+output s,c;
+assign s=a^b;
+assign c=a&b;
+endmodule
+module fa(a,b,cin,sum,cout);
+input a,b,cin;
+output sum,cout;
+wire s,c1,c2;
+ha h1(a,b,s,c1);
+ha h2(s,cin,sum,c2);
+assign cout=c1|c2;
+endmodule
+
+
+
+module fa_tb;
+reg a,b,cin;
+wire sum,cout;
+integer i;
+fa uut(a,b,cin,sum,cout);
+initial begin
+for(i=0;i<8;i=i+1) begin
+{a,b,cin}=i;
+#10;
+end
+$finish;
+end
+endmodule
